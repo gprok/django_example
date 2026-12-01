@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Skills{% endblock %}
+
+
+
+{% block content %}
+    <h1>Skills</h1>
+
+    <div>
+        <form method="post" action="/add/skill">
+            {% csrf_token %}
+            <input type="text" placeholder="New Skill" name="skill" /> 
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    {% for skill in skills %}
+        <p>
+            <a href="/skill/{{ skill.id }}">{{ skill.name }}</a>
+        </p>
+    {% endfor %}
+{% endblock %}
